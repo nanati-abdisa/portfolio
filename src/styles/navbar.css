@@ -1,0 +1,227 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background-color: var(--bg-black);
+  border-bottom: 1px solid rgba(0, 207, 232, 0.34);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.9);
+}
+
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: var(--nav-height);
+}
+
+/* Brand monogram — chamfered pill container */
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 18px 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-soft);
+  background: linear-gradient(135deg, rgba(0, 59, 70, 0.28) 0%, rgba(0, 0, 0, 0.9) 100%);
+  box-shadow: 0 0 16px rgba(0, 59, 70, 0.65);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.brand-logo:hover {
+  border-color: var(--cyan);
+  box-shadow: 0 0 22px rgba(0, 207, 232, 0.25);
+  transform: translateY(-1px);
+}
+
+.brand-logo-mark {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.brand-logo-text {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--cyan);
+  text-transform: uppercase;
+}
+
+/* Center capsule nav matching reference composition */
+.nav-pill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-soft);
+  background: linear-gradient(180deg, rgba(0, 59, 70, 0.22) 0%, rgba(0, 0, 0, 0.92) 100%);
+  box-shadow: 0 0 20px rgba(0, 59, 70, 0.55);
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-display);
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(0, 0, 0, 0);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.nav-link:hover {
+  color: var(--cyan);
+  background-color: rgba(0, 59, 70, 0.34);
+  border-color: rgba(0, 207, 232, 0.32);
+}
+
+.nav-link.active {
+  color: var(--cyan);
+  background-color: rgba(0, 59, 70, 0.62);
+  border-color: var(--turquoise);
+  box-shadow: 0 0 14px rgba(0, 207, 232, 0.2);
+}
+
+.nav-link svg {
+  flex-shrink: 0;
+  color: var(--cyan);
+}
+
+/* Right collaborate button */
+.nav-collaborate {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--turquoise);
+  background: rgba(0, 59, 70, 0.35);
+  color: var(--white);
+  font-family: var(--font-display);
+  font-size: 0.87rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 0 16px rgba(0, 207, 232, 0.14);
+  transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.nav-collaborate svg {
+  color: var(--cyan);
+  transition: color var(--transition-fast);
+}
+
+.nav-collaborate:hover {
+  background-color: var(--turquoise);
+  color: var(--bg-black);
+  border-color: var(--cyan);
+  box-shadow: 0 0 22px rgba(0, 207, 232, 0.32);
+  transform: translateY(-1px);
+}
+
+.nav-collaborate:hover svg {
+  color: var(--bg-black);
+}
+
+/* Mobile menu trigger */
+.mobile-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+  background-color: rgba(0, 59, 70, 0.28);
+  color: var(--cyan);
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.mobile-toggle:hover {
+  border-color: var(--cyan);
+  background-color: rgba(0, 59, 70, 0.5);
+}
+
+/* Mobile drawer */
+.mobile-menu {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .brand-logo-text {
+    display: none;
+  }
+
+  .nav-link {
+    padding: 8px 12px;
+    font-size: 0.83rem;
+  }
+}
+
+@media (max-width: 900px) {
+  .nav-pill,
+  .nav-collaborate {
+    display: none;
+  }
+
+  .mobile-toggle {
+    display: inline-flex;
+  }
+
+  .mobile-menu {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background-color: var(--bg-black);
+    border-bottom: 1px solid var(--border-soft);
+    padding: 16px 18px 24px;
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.95);
+  }
+
+  .mobile-menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 46px;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(0, 207, 232, 0.2);
+    background-color: rgba(0, 59, 70, 0.14);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--white);
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .mobile-nav-link svg {
+    color: var(--cyan);
+  }
+
+  .mobile-nav-link.active,
+  .mobile-nav-link:hover {
+    border-color: var(--turquoise);
+    background-color: rgba(0, 59, 70, 0.45);
+    color: var(--cyan);
+  }
+
+  .mobile-collaborate {
+    margin-top: 12px;
+    width: 100%;
+  }
+}
